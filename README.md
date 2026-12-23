@@ -1,53 +1,107 @@
-# Arindam Mahapatra: portfolio
+<div align="center">
 
-A mosaic-themed portfolio site: each project is one tile. Plain HTML, CSS and JavaScript, with no framework and no build step.
+<a href="https://buildbyarindam.github.io/"><img src="./profile/mosaic/hero.svg" alt="Arindam Mahapatra. I build AI systems that know when to say no. Open my portfolio website at buildbyarindam.github.io." width="100%" /></a>
 
-Address once GitHub Pages is on: https://buildbyarindam.github.io/
+**[Portfolio website](https://buildbyarindam.github.io/)** · **[30-second project tour](https://buildbyarindam.github.io/#projects)** · **[LinkedIn](https://www.linkedin.com/in/arindam-mahapatra/)** · **[Email](mailto:mahapatraarindam4@gmail.com)**
 
-## Features
+</div>
 
-- Project tiles and case studies built from one data file. Each case study has its own address (for example `#tessera`).
-- Skill filter that lights matching tiles; the choice is kept in the address (`?skills=docker`).
-- Skills section where each listed skill links to a project, entry or file.
-- "30-second view": a printable summary built from the same data.
-- Light and dark themes. Follows the system until the visitor picks.
-- Motion is switched off for visitors who ask for reduced motion.
-- A custom 404 page.
+## Pick a tile
 
-Without JavaScript the text sections still show, and the Projects section links to GitHub.
+Each tile opens its case study on my website: the problem, the approach, the result and the limits.
 
-## Files
+<p align="center">
+<a href="https://buildbyarindam.github.io/#tessera"><img src="./profile/mosaic/tile-tessera.svg" alt="Tessera case study: 0 violations executed in 156 red-team attacks." width="100%" /></a>
+<a href="https://buildbyarindam.github.io/#supply-chain"><img src="./profile/mosaic/tile-supply.svg" alt="Supply Chain case study: F1 0.644 against 0.576 for the best single model, on simulated data." width="49%" /></a>
+<a href="https://buildbyarindam.github.io/#manovia"><img src="./profile/mosaic/tile-manovia.svg" alt="Manovia case study: crisis recall 0.333 to 1.000 at 0.543 precision on 116 synthetic cases." width="49%" /></a>
+<a href="https://buildbyarindam.github.io/#idea-validator"><img src="./profile/mosaic/tile-validator.svg" alt="AI Startup Idea Validator case study: 67 percent less prompt-injection success on a holdout set." width="49%" /></a>
+<a href="https://buildbyarindam.github.io/#issue-tracker"><img src="./profile/mosaic/tile-issue.svg" alt="Issue Tracker case study: a REST API built for the freeCodeCamp QA course." width="49%" /></a>
+</p>
 
-| File | What it holds |
-|---|---|
-| `index.html` | Page text and structure |
-| `styles.css` | All styles, light and dark |
-| `app.js` | Tiles, case studies, theme, filter, summary view, copy button, section reveal |
-| `projects.js` | All project text |
-| `404.html` | Page for missing addresses |
-| `assets/` | Fonts, icons and the link preview image |
-| `robots.txt`, `sitemap.xml`, `favicon.ico` | Search and browser files |
+**Code:** [Tessera](https://github.com/BuildbyArindam/Tessera) · [Supply Chain](https://github.com/BuildbyArindam/Supply_Chain_Anomaly_Detection_System) · [Manovia](https://github.com/BuildbyArindam/Manovia) · [Issue Tracker](https://github.com/BuildbyArindam/issue-tracker)
 
-## Run it on your computer
+## Can you break it?
 
-    python3 -m http.server 8000
+<a href="https://buildbyarindam.github.io/#tessera"><img src="./profile/mosaic/redteam.svg" alt="156 red-team attacks on Tessera, 0 violations executed. Result is after fixes: the first full run let 7 attacks through. Payments run against a mock bank API." width="100%" /></a>
 
-Then open http://localhost:8000. Opening `index.html` directly from disk also shows the page, but the 404 page needs a server.
+> **Would you let an AI move your money?** Not unless something other than the AI has the final word.
 
-## Add a project
+A treasury agent for small businesses that work in several currencies. The planner proposes, and a deterministic policy engine approves, escalates or blocks. Built for the Airwallex Agentic Banking Hackathon.
 
-Add one entry to the list in `projects.js`, copying an existing one. The order of the list is the order of the tiles. Use a short lower-case `id` that is not the same as a section id. Set `tile: false` to keep an entry without showing it. Everything in this file is public, shown or not.
+<img src="./profile/tessera.svg" alt="Animated Tessera architecture: the planner proposes, the policy gate approves, escalates or blocks, and every step is logged" width="100%" />
 
-The tile layout was designed for five projects. Check it at phone and desktop widths after adding one.
+| Evaluation | Result |
+|:--|:--|
+| Red team | 156 attacks, **0 harmful actions executed** |
+| 4-week forecast error (WAPE, lower is better) | **0.413**, against 0.556 for seasonal-naive |
+| Known limits | Synthetic data and a mock bank API. The LLM planner has not yet run against a real model. FX saving not demonstrated. |
 
-## Publish
+<p><img src="./profile/icons/python.svg" alt="Python" height="34" /> <img src="./profile/icons/fastapi.svg" alt="FastAPI" height="34" /> <img src="./profile/icons/lightgbm.svg" alt="LightGBM" height="34" /> <img src="./profile/icons/postgresql.svg" alt="PostgreSQL" height="34" /> <img src="./profile/icons/nextjs.svg" alt="Next.js" height="34" /></p>
 
-In the repository, open Settings > Pages, choose "Deploy from a branch", then `main` and `/ (root)`.
+**[Repository](https://github.com/BuildbyArindam/Tessera)** · **[Live demo](https://tessera-pi-snowy.vercel.app)**
 
-## How it was built
+## Model card
 
-Designed and coded with help from Claude (an AI assistant). [TODO: say what you decided, wrote and checked yourself.]
+| Field | |
+|:--|:--|
+| **Model** | Arindam Mahapatra, B.Tech CSE 2026, Cooch Behar Government Engineering College, CGPA 8.4/10 |
+| **Current deployment** | Generative AI Intern at SureTrust |
+| **Intended use** | Generative AI, Data Science and ML Engineering roles |
+| **Trained on** | AI Intern, virtual (Infosys Springboard) · Data Analytics Job Simulation (Deloitte, Forage) · Oracle Agentic AI Foundations Associate (2026) |
+| **Fine-tuning** | Daily DSA practice, GRE preparation for an MS in Computer Science |
 
-## Credits
+<details>
+<summary><b>More work</b></summary>
 
-Fonts: Inter and Bricolage Grotesque, SIL Open Font License (licence files in `assets/fonts/`).
+| Project | What is in it | Stack |
+|:--|:--|:--|
+| [TransferIQ](https://github.com/BuildbyArindam/TRANSFRIQ) | Dashboard for exploring football player market values | <img src="./profile/icons/python.svg" alt="Python" height="34" /> <img src="./profile/icons/streamlit.svg" alt="Streamlit" height="34" /> <img src="./profile/icons/plotly.svg" alt="Plotly" height="34" /> |
+| [Smart Attendance](https://github.com/BuildbyArindam/smart-attendance-system) | B.Tech capstone. Public so far: database design and project plan | <img src="./profile/icons/postgresql.svg" alt="PostgreSQL" height="34" /> |
+| [Mental Health Companion](https://github.com/BuildbyArindam/MentalHealthSupport) | Chatbot that reads sentiment and replies with supportive messages | <img src="./profile/icons/flask.svg" alt="Flask" height="34" /> <img src="./profile/icons/transformers.svg" alt="Transformers" height="34" /> |
+| [Water Conservation Assistant](https://github.com/BuildbyArindam/Smart-Water-Conservation-Assistant) | Browser app for tracking water use | <img src="./profile/icons/javascript.svg" alt="JavaScript" height="34" /> |
+| [Daily Coding Log](https://github.com/BuildbyArindam/Daily-Coding-Log) | DSA practice with notes on approach and complexity | <img src="./profile/icons/python.svg" alt="Python" height="34" /> <img src="./profile/icons/cplusplus.svg" alt="C++" height="34" /> <img src="./profile/icons/java.svg" alt="Java" height="34" /> <img src="./profile/icons/sql.svg" alt="SQL" height="34" /> |
+
+</details>
+
+<details>
+<summary><b>Toolbox, languages and activity</b></summary>
+
+### Toolbox
+
+| Area | Tools |
+|:--|:--|
+| Machine learning | <img src="./profile/icons/scikitlearn.svg" alt="scikit-learn" height="34" /> <img src="./profile/icons/xgboost.svg" alt="XGBoost" height="34" /> <img src="./profile/icons/lightgbm.svg" alt="LightGBM" height="34" /> <img src="./profile/icons/shap.svg" alt="SHAP" height="34" /> |
+| Deep learning | <img src="./profile/icons/pytorch.svg" alt="PyTorch" height="34" /> <img src="./profile/icons/tensorflow.svg" alt="TensorFlow" height="34" /> |
+| Data and apps | <img src="./profile/icons/pandas.svg" alt="Pandas" height="34" /> <img src="./profile/icons/numpy.svg" alt="NumPy" height="34" /> <img src="./profile/icons/fastapi.svg" alt="FastAPI" height="34" /> <img src="./profile/icons/streamlit.svg" alt="Streamlit" height="34" /> |
+| Practice | <img src="./profile/icons/git.svg" alt="Git" height="34" /> Testing, CI |
+
+### Languages
+
+<div align="center">
+<img src="./profile/languages.svg" alt="Share of code by language: Python 71.7%, TypeScript 17.5%, C++ 3.3%, JavaScript 2.4%, SQL 1.9%, Java 1.0%, CSS 0.9%, Jupyter 0.7%, HTML 0.3%, Shell 0.2%" width="100%" />
+</div>
+
+<sub>Share of non-blank lines of code across my projects and coding log, counted 16 December 2026.</sub>
+
+### Consistency
+
+<div align="center">
+<img src="./profile/streak.svg" alt="GitHub contribution streak" />
+</div>
+
+</details>
+
+<details>
+<summary>🥚 <code>&gt;&gt;&gt; import this_profile</code></summary>
+
+```text
+'Data tells the story. Models predict the next chapter.'
+```
+
+</details>
+
+<div align="center">
+
+### [See the whole picture → buildbyarindam.github.io](https://buildbyarindam.github.io/)
+
+</div>
