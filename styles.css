@@ -1,0 +1,1014 @@
+/* styles.css: Mosaic portfolio.
+   Tokens come from claude/design.md. Mobile first: base rules are for phones, the 700px and 900px rules add wider layouts.
+   Day 8: the tiles are built by app.js from projects.js. They hold text (heading, one line, stack tags, links), so the
+   mosaic grid is rewritten (section 7) and the intro animation picks each tile by position (section 13).
+   Day 9: the detail panel under the mosaic is replaced by a case-study page in a <dialog> (section 8),
+   with an architecture diagram (section 8b). */
+
+/* ---------- 0. Fonts (self-hosted, latin subset, SIL Open Font License) ---------- */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/BricolageGrotesque-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/Inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/Inter-600.woff2") format("woff2");
+}
+
+/* ---------- 1. Tokens: colour ---------- */
+:root {
+  color-scheme: light;
+
+  /* surfaces and text */
+  --bg: #F3F0E9;          /* page */
+  --ink: #14202E;         /* body text, rules */
+  --ink-muted: #46505C;   /* secondary text */
+  --mortar: #6F6A60;      /* the gaps between tiles. Never put text on it. */
+  --rule: #14202E;        /* dividers, detail-panel top rule */
+
+  /* links and focus */
+  --link: #2C4866;
+  --link-hover: #14202E;
+  --focus: #14202E;
+
+  /* buttons */
+  --btn-bg: #14202E;
+  --btn-fg: #F3F0E9;
+  --btn-bg-hover: #2C4866;
+  --btn-fg-hover: #FFFFFF;
+
+  /* tiles: background and text pairs */
+  --tile-accent-bg: #9E3D1C;  --tile-accent-fg: #FFFFFF;  /* Tessera only */
+  --tile-deep-bg:   #2C4866;  --tile-deep-fg:   #FFFFFF;
+  --tile-mid-bg:    #B7C6D8;  --tile-mid-fg:    #14202E;
+  --tile-pale-bg:   #D8E0E9;  --tile-pale-fg:   #14202E;
+  --tile-line-on-dark:  rgba(255, 255, 255, .08); /* concentric ring pattern */
+  --tile-line-on-light: rgba(20, 32, 46, .07);
+}
+
+/* dark: a script in <head> sets data-theme before first paint; the theme button flips it. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10151B;
+  --ink: #ECE8DF;
+  --ink-muted: #A7B0BB;
+  --mortar: #2A3038;
+  --rule: #ECE8DF;
+
+  --link: #9DBCE0;
+  --link-hover: #ECE8DF;
+  --focus: #F3F0E9;
+
+  --btn-bg: #ECE8DF;
+  --btn-fg: #10151B;
+  --btn-bg-hover: #9DBCE0;
+  --btn-fg-hover: #10151B;
+
+  --tile-accent-bg: #E2825B;  --tile-accent-fg: #10151B;
+  --tile-deep-bg:   #2F4D70;  --tile-deep-fg:   #ECE8DF;
+  --tile-mid-bg:    #8FA8C4;  --tile-mid-fg:    #10151B;
+  --tile-pale-bg:   #B9C7D8;  --tile-pale-fg:   #10151B;
+  --tile-line-on-dark:  rgba(236, 232, 223, .08);
+  --tile-line-on-light: rgba(16, 21, 27, .07);
+}
+
+/* ---------- 2. Tokens: type, spacing, shape, motion ---------- */
+:root {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* sizes (rem; 1rem = 16px) */
+  --fs-caption: 0.8125rem;  /* 13px: smallest text allowed */
+  --fs-small: 0.9375rem;    /* 15px: text inside tiles (Day 8) */
+  --fs-body: 1rem;          /* 16px */
+  --fs-lead: 1.125rem;      /* 18px */
+  --fs-h2: 1.5rem;          /* 24px */
+  --fs-h1: clamp(1.8125rem, 1.3rem + 2.2vw, 3rem);
+
+  /* line heights */
+  --lh-tight: 1.05;
+  --lh-head: 1.1;     /* headings */
+  --lh-body: 1.5;
+  --lh-small: 1.4;    /* captions */
+
+  --fw-regular: 400;
+  --fw-strong: 600;
+  --fw-display: 700;
+
+  /* spacing: 4px base */
+  --space-1: 4px;   /* also the mortar width */
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --page-pad: var(--space-5);   /* 24px on phones */
+  --content-max: 720px;
+  --wide-max: 1120px;
+  --radius: 2px;                /* sharp, like cut stone */
+  --target-min: 44px;           /* minimum tap size */
+  --border: 2px;
+
+  /* motion tokens (used by the tile intro, section 13) */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+  --stagger: 40ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+  --tile-shift: 12px;   /* how far each tile starts from its place. Must stay under the page padding (24px) so nothing can overflow sideways. */
+}
+
+/* ---------- 3. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Day 9: while a case study is open the page behind it must not scroll.
+   Only overflow is set. "scrollbar-gutter: stable" was tried and removed: in the 390px test it made the page
+   172px taller and moved the scroll position. On a desktop browser with a classic scrollbar the page behind
+   may shift about 15px sideways while the case study is open; it is dimmed, and nothing scrolls. */
+html.is-locked { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-body);
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-head);
+}
+h1 { font-size: var(--fs-h1); max-width: 20ch; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-lead); font-weight: var(--fw-strong); line-height: var(--lh-head); }
+
+.lead { font-size: var(--fs-lead); max-width: 65ch; }
+
+/* links: always underlined (design.md section 6) */
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+
+/* focus (design.md section 7) */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+:focus:not(:focus-visible) { outline: none; }
+
+/* layout helpers */
+.wrap {
+  width: 100%;
+  max-width: var(--wide-max);
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+/* text for screen readers only (Day 8: "for Tessera" after "Code on GitHub" and "Case study") */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A missing fact. Remove the [TODO] text, not this style, before publishing. */
+.todo {
+  background: #FFD966;
+  color: #14202E;
+  padding: 0 var(--space-1);
+  outline: 1px dashed #14202E;
+}
+
+/* ---------- 4. Skip link and header ---------- */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 10;
+  padding: var(--space-3) var(--space-4);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: var(--fw-strong);
+  border-radius: var(--radius);
+  transform: translateY(-300%);
+}
+.skip-link:focus { transform: none; }
+
+.site-header { padding-block: var(--space-3); border-bottom: 1px solid var(--mortar); }
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-weight: var(--fw-strong);
+  color: var(--ink);
+}
+.site-nav { flex-basis: 100%; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+}
+
+/* ---------- 5. Buttons (design.md section 5) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-5);
+  font: var(--fw-strong) var(--fs-body)/1 var(--font-body);
+  text-decoration: none;
+  border-radius: var(--radius);
+  border: var(--border) solid var(--btn-bg);
+  cursor: pointer;
+}
+.btn--primary { background: var(--btn-bg); color: var(--btn-fg); }
+.btn--primary:hover { background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); color: var(--btn-fg-hover); }
+.btn--secondary { background: transparent; color: var(--ink); }
+.btn--secondary:hover { background: var(--ink); color: var(--bg); }
+
+/* ---------- 5b. Theme button: pressed means dark mode is on (filled plus a tick) ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  padding: 0 var(--space-4);
+  font: var(--fw-strong) var(--fs-caption)/1 var(--font-body);
+  color: var(--ink);
+  background: transparent;
+  border: var(--border) solid var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.theme-toggle[hidden] { display: none; }   /* display:inline-flex above would otherwise beat [hidden] */
+
+.theme-toggle:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* pressed = dark mode is on: filled, with a tick. Not colour alone. */
+.theme-toggle[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.theme-toggle[aria-pressed="true"]:hover {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-bg-hover);
+  color: var(--btn-fg-hover);
+}
+
+/* the tick keeps its width when hidden, so the button never changes size */
+.theme-toggle__tick {
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+  visibility: hidden;
+}
+.theme-toggle[aria-pressed="true"] .theme-toggle__tick { visibility: visible; }
+
+/* ---------- 6. Sections ---------- */
+.section { padding-block: var(--space-7); border-top: 1px solid var(--mortar); }
+.section > h2 { margin-bottom: var(--space-3); }
+.section > .lead { margin-bottom: var(--space-5); }
+.section > h3 { margin-top: var(--space-6); margin-bottom: var(--space-3); }
+#projects:focus { outline: none; } /* focus lands here only from the skip link or when a case study closes with no tile to return to */
+
+/* hero: the text first, then the mosaic starts straight below it so the tiles are on screen while they settle in */
+.hero { padding-block: var(--space-6) var(--space-5); }
+.hero h1 { margin-bottom: var(--space-4); }
+.hero .lead { margin-bottom: var(--space-5); }
+.hero .intro-more { display: none; max-width: 65ch; margin-bottom: var(--space-3); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+/* the Projects section follows the hero without a divider line and with less space above its heading */
+.hero + .section { border-top: 0; padding-top: var(--space-4); }
+
+/* ---------- 7. Mosaic (Day 8: text tiles built by app.js) ----------
+   Phone: one column, the tiles stacked. 700px: two columns. 900px: six columns, Tessera four wide.
+   Rows are as tall as their text needs, and the tiles in a row stretch to the same height. */
+.mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--mortar);
+}
+/* Before app.js adds the tiles, hold some room so the page below does not jump. Only when JavaScript is running (class "js"). */
+.js .mosaic:empty { min-height: 40rem; }
+
+.tile {
+  --t-bg: var(--tile-deep-bg);
+  --t-fg: var(--tile-deep-fg);
+  --t-line: var(--tile-line-on-dark);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  background-color: var(--t-bg);
+  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 18px, var(--t-line) 18px 19px);
+  color: var(--t-fg);
+  overflow-wrap: anywhere; /* a very long word or link text breaks instead of running out of the tile */
+}
+.tile--accent { --t-bg: var(--tile-accent-bg); --t-fg: var(--tile-accent-fg); --t-line: var(--tile-line-on-dark); }
+.tile--deep   { --t-bg: var(--tile-deep-bg);   --t-fg: var(--tile-deep-fg);   --t-line: var(--tile-line-on-dark); }
+.tile--mid    { --t-bg: var(--tile-mid-bg);    --t-fg: var(--tile-mid-fg);    --t-line: var(--tile-line-on-light); }
+.tile--pale   { --t-bg: var(--tile-pale-bg);   --t-fg: var(--tile-pale-fg);   --t-line: var(--tile-line-on-light); }
+
+/* selected (its case study is open): 3px in the tile colour, then 3px in the text colour. Different from the focus ring on purpose. */
+.tile.is-selected {
+  box-shadow: inset 0 0 0 3px var(--t-bg), inset 0 0 0 6px var(--t-fg);
+}
+
+.tile__name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-head);
+}
+.tile__line { margin-top: var(--space-2); max-width: 65ch; font-size: var(--fs-small); }
+.tile__stack { margin-top: var(--space-3); }
+.tile .chips li { border-color: currentColor; } /* the page's ink would be hard to see on the tile colours */
+
+/* the link and the button sit at the bottom of the tile, so the tiles in a row line up */
+.tile__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+.tile__link,
+.tile__missing {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-size: var(--fs-small);
+}
+/* the page link colour would vanish on the deep tiles: links in tiles use the tile's own text colour */
+.tile__link,
+.tile__link:hover { color: inherit; }
+/* Day 9: "Case study" is now a link (to #project-id) that looks like the old button */
+.tile__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  font: var(--fw-strong) var(--fs-small)/1 var(--font-body);
+  color: inherit;
+  text-decoration: none;
+  background: transparent;
+  border: var(--border) solid currentColor;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.tile__btn:hover { background: var(--t-fg); color: var(--t-bg); border-color: var(--t-fg); }
+/* the page focus ring (ink) is too faint on the deep tiles: inside a tile the ring uses the tile's text colour */
+.tile :focus-visible { outline-color: var(--t-fg); outline-offset: 2px; }
+
+/* the two featured tiles: more room and larger text */
+.tile--featured { padding: var(--space-5); }
+.tile--featured .tile__name { font-size: var(--fs-h2); }
+.tile--featured .tile__line { font-size: var(--fs-lead); }
+
+/* the instruction line under the mosaic */
+.mosaic-hint { max-width: 65ch; margin-top: var(--space-4); color: var(--ink-muted); }
+
+.noscript-note { margin-top: var(--space-4); max-width: 65ch; }
+
+/* small shared pieces used in tiles and in the case study */
+.label {
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-strong);
+  line-height: var(--lh-small);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chips li {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-small);
+}
+
+/* ---------- 8. Case-study page (Day 9): a <dialog> ----------
+   Phone: it fills the screen. 900px and up: a centred sheet with the page dimmed behind it.
+   The dialog has no padding of its own (a click on the dialog itself is therefore a click on the backdrop).
+   It scrolls inside itself; the top bar stays in view so Close is always one tap away.
+   It fades and rises in when it opens (see the motion section); closing is instant. */
+.case {
+  /* the browser's own dialog defaults, reset */
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@supports (height: 100dvh) {
+  .case { height: 100dvh; } /* dvh: the height of the screen that is actually visible when a phone's address bar shows */
+}
+.case:not([open]) { display: none; }
+.case::backdrop { background: rgba(10, 16, 24, 0.72); }
+
+/* the tile's colours, for the top bar */
+.case--accent { --t-bg: var(--tile-accent-bg); --t-fg: var(--tile-accent-fg); --t-line: var(--tile-line-on-dark); }
+.case--deep   { --t-bg: var(--tile-deep-bg);   --t-fg: var(--tile-deep-fg);   --t-line: var(--tile-line-on-dark); }
+.case--mid    { --t-bg: var(--tile-mid-bg);    --t-fg: var(--tile-mid-fg);    --t-line: var(--tile-line-on-light); }
+.case--pale   { --t-bg: var(--tile-pale-bg);   --t-fg: var(--tile-pale-fg);   --t-line: var(--tile-line-on-light); }
+
+.case__bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--page-pad);
+  background-color: var(--t-bg);
+  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 18px, var(--t-line) 18px 19px);
+  color: var(--t-fg);
+}
+.case__crumb {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-strong);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.case__close {
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  font: var(--fw-strong) var(--fs-small)/1 var(--font-body);
+  color: inherit;
+  background: transparent;
+  border: var(--border) solid currentColor;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.case__close:hover { background: var(--t-fg); color: var(--t-bg); border-color: var(--t-fg); }
+.case__bar :focus-visible { outline-color: var(--t-fg); outline-offset: 2px; }
+
+.case__inner {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--wide-max);
+  margin-inline: auto;
+  padding: var(--space-5) var(--page-pad) var(--space-7);
+}
+.case__title { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem); max-width: 24ch; }
+.case__title:focus { outline: none; } /* focus is moved here by script so it is announced; a ring on a heading is only noise */
+.case__head { display: grid; gap: var(--space-4); }
+
+.case__section { display: grid; gap: var(--space-3); align-content: start; }
+.case__section p { max-width: 65ch; }
+.case__h {
+  padding-top: var(--space-3);
+  border-top: var(--border) solid var(--rule);
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-h2);
+}
+.case__limits { margin-top: var(--space-2); padding-left: var(--space-3); border-left: var(--border) solid var(--rule); }
+.case__links { display: grid; gap: var(--space-1); }
+.case__links li { min-height: var(--target-min); display: flex; align-items: center; }
+
+/* ---------- 8b. Architecture diagram (Day 9) ----------
+   Plain HTML and CSS. Phone: the stages stacked, an arrow pointing down between them.
+   900px and up: the stages side by side, an arrow pointing right. --n (the number of stages) is set by app.js. */
+.diagram { display: grid; gap: var(--space-4); }
+.flow { display: grid; gap: var(--space-5); }
+.flow__stage,
+.flow__group {
+  position: relative;
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--tile-pale-bg);
+  color: var(--tile-pale-fg);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+.flow__name {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-strong);
+  line-height: var(--lh-small);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.flow__items { display: grid; gap: var(--space-2); }
+.flow__items li {
+  padding: var(--space-2);
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+/* the arrow sits in the gap after every stage except the last. The second "content" line is the same arrow
+   with an empty text alternative, so screen readers skip it; browsers that do not know it use the first line. */
+.flow__stage:not(:last-child)::after {
+  content: "\2193";
+  content: "\2193" / "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-lead);
+  color: var(--ink);
+}
+.flow__across { display: grid; gap: var(--space-3); }
+.flow__group { background: transparent; border: var(--border) dashed var(--ink); color: var(--ink); }
+.flow__group .flow__items { display: flex; flex-wrap: wrap; }
+.diagram__caption { max-width: 65ch; color: var(--ink-muted); }
+
+/* ---------- 9. Experience, skills, about, contact ---------- */
+.experience-grid { display: grid; gap: var(--space-6); }
+.experience-col { display: grid; gap: var(--space-6); align-content: start; }
+.entry h3 { margin-bottom: var(--space-1); }
+.entry p { max-width: 65ch; }
+.entry__meta { color: var(--ink-muted); margin-bottom: var(--space-3); }
+.entry ul { display: grid; gap: var(--space-3); max-width: 65ch; padding-left: var(--space-5); list-style: disc; }
+
+.skills { display: grid; gap: var(--space-4); }
+.skills dt { font-weight: var(--fw-strong); }
+.skills dd { max-width: 65ch; }
+
+.plain-list { display: grid; gap: var(--space-2); max-width: 65ch; padding-left: var(--space-5); list-style: disc; }
+
+.prose { display: grid; gap: var(--space-4); max-width: 65ch; }
+
+.contact-list { display: grid; gap: var(--space-1); }
+.contact-list li { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-3); min-height: var(--target-min); }
+.contact-list__label { min-width: 6rem; font-weight: var(--fw-strong); }
+
+/* ---------- 9b. Day 10: skills grouped by use, and the copy-email button ---------- */
+
+.skill-groups { display: grid; gap: var(--space-6); }
+.skill-group h3 { margin-bottom: var(--space-2); }
+
+/* one row per skill. Phones: the skill, then the link under it, the same in every row.
+   600px and up: two columns, so every link starts at the same left edge. The thin line above each row is the grout between tiles. */
+.skill-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--mortar);
+}
+.skill__name { font-weight: var(--fw-strong); }
+/* the link is the tap target, so it gets the 44px minimum height */
+.skill__proof { display: inline-flex; align-items: center; justify-self: start; min-height: var(--target-min); }
+
+.skills-extra { max-width: 65ch; margin-top: var(--space-5); color: var(--ink-muted); }
+.section > .skill-groups + .skills-extra + h3 { margin-top: var(--space-6); }
+
+/* contact: on phones each row is the label with its value under it; from 600px the label sits on the left.
+   The Email row has a third item, the button. (This overrides the flex rule for .contact-list li in section 9.) */
+.contact-list li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; align-items: center; padding-block: var(--space-2); }
+
+/* contact: the button sits beside the address; the line under it holds the "copied" message.
+   Its height is reserved, so the page does not jump when the message appears. */
+.copy-btn { min-height: var(--target-min); padding: 0 var(--space-4); font-size: var(--fs-small); }
+.copy-btn[hidden] { display: none; } /* .btn sets display, which would beat the hidden attribute */
+.copy-status { min-height: 1.5em; margin-top: var(--space-2); color: var(--ink-muted); }
+
+@media (min-width: 600px) {
+  .skill-list li { grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); column-gap: var(--space-4); padding-top: 0; }
+  .contact-list li { grid-template-columns: 6rem max-content max-content; justify-content: start; column-gap: var(--space-4); padding-block: 0; }
+}
+
+@media (min-width: 900px) {
+  .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); align-items: start; }
+}
+
+/* ---------- 10. Footer ---------- */
+.site-footer { padding-block: var(--space-6); border-top: 1px solid var(--mortar); color: var(--ink-muted); }
+
+/* ---------- 11. Wider screens (the 700px and 900px breakpoints are guesses: check on real devices) ---------- */
+@media (min-width: 700px) {
+  .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* a lone last tile (the fifth) takes the full row. :where keeps this rule weak, so the 900px rules below can override it. */
+  :where(.mosaic > .tile:last-child:nth-child(odd)) { grid-column: 1 / -1; }
+}
+
+@media (min-width: 900px) {
+  .hero .intro-more { display: block; }
+
+  .site-header__inner { flex-wrap: nowrap; }
+  .site-nav { flex-basis: auto; margin-left: auto; }
+  .site-nav ul { gap: 0 var(--space-4); }
+  .theme-toggle { order: 3; }
+
+  /* six columns: the first tile (Tessera) four wide, every other tile two wide */
+  .mosaic { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mosaic > .tile { grid-column: span 2; }
+  .mosaic > .tile:first-child { grid-column: span 4; }
+  .js .mosaic:empty { min-height: 30rem; }
+
+  /* case study: a centred sheet instead of the whole screen */
+  .case {
+    inset: 0;
+    margin: auto;
+    width: min(calc(100% - 48px), 960px);
+    height: auto;
+    max-height: calc(100vh - 48px);
+    border: var(--border) solid var(--rule);
+  }
+  @supports (height: 100dvh) {
+    .case { height: auto; max-height: calc(100dvh - 48px); }
+  }
+  .case__bar { padding-inline: var(--space-6); }
+  .case__inner { padding-inline: var(--space-6); }
+
+  /* diagram: stages side by side, arrow pointing right */
+  .flow { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
+  .flow__stage:not(:last-child)::after {
+    content: "\2192";
+    content: "\2192" / "";
+    left: 100%;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: var(--space-5);
+    height: auto;
+  }
+  .flow__across { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+
+  .experience-grid { grid-template-columns: 2fr 1fr; gap: var(--space-7); }
+  .skills > div { display: grid; grid-template-columns: 12rem 1fr; gap: var(--space-4); }
+}
+
+/* ---------- 12. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- 13. Intro: the tiles settle into the mosaic once on load ----------
+   Pure CSS. Each tile starts a little outside its place and invisible, then moves in and fades in.
+   The tiles come one after another, 40ms apart. The animation runs once (no iteration count, so the default of 1).
+   It never loops and it does not run again when a case study is opened or the theme changes.
+   Only opacity and transform are animated. The hero text is not part of it and is never hidden.
+   The mortar (the grey the tiles sit on) is there from the first frame, so the tiles look laid into it.
+   The animation is only switched on when the visitor has NOT asked for reduced motion.
+   Day 8: the tiles are built by app.js, so each one is picked by its position, not by a class per project. */
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x, 0px), var(--from-y, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile {
+    animation: tile-in var(--dur-slow) var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * var(--stagger));
+  }
+}
+
+/* order of arrival (--i) and the side each tile comes from */
+.tile:nth-child(1) { --i: 0; --from-x: 0px;                          --from-y: calc(var(--tile-shift) * -1); } /* from above */
+.tile:nth-child(2) { --i: 1; --from-x: var(--tile-shift);            --from-y: 0px; }                         /* from the right */
+.tile:nth-child(3) { --i: 2; --from-x: calc(var(--tile-shift) * -1); --from-y: 0px; }                         /* from the left */
+.tile:nth-child(4) { --i: 3; --from-x: var(--tile-shift);            --from-y: 0px; }
+.tile:nth-child(5) { --i: 4; --from-x: 0px;                          --from-y: var(--tile-shift); }           /* from below */
+
+/* ---------- 14. Skill filter ---------- */
+
+.skillfilter { margin: 0 0 var(--space-4); max-width: var(--content-max); }
+.skillfilter__details { border: var(--border) solid var(--ink); border-radius: var(--radius); }
+.skillfilter__summary {
+  min-height: var(--target-min);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0;
+  padding: var(--space-2) var(--space-4);
+  font: var(--fw-strong) var(--fs-body)/var(--lh-small) var(--font-body);
+  cursor: pointer;
+}
+.skillfilter__sum { font-weight: var(--fw-regular); color: var(--ink-muted); }
+.skillfilter__help { margin: 0; padding: 0 var(--space-4) var(--space-3); color: var(--ink-muted); font-size: var(--fs-caption); line-height: var(--lh-small); }
+.skillfilter__chips { list-style: none; margin: 0; padding: 0 var(--space-4) var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.chip {
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  font: var(--fw-strong) var(--fs-caption)/1 var(--font-body);
+  background: transparent; color: var(--ink);
+  border: var(--border) solid var(--ink); border-radius: var(--radius);
+  cursor: pointer;
+}
+.chip:hover { background: var(--tile-pale-bg); color: var(--tile-pale-fg); }
+/* Pressed = filled AND a tick, so state is not carried by colour alone. */
+.chip[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); }
+.chip[aria-pressed="true"]::before { content: "\2713\00a0"; }
+
+.skillfilter__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
+.skillfilter__clear { padding: 0 var(--space-4); }
+.skillfilter__clear[hidden] { display: none; }
+.skillfilter__status { margin: 0; font-size: var(--fs-caption); line-height: var(--lh-small); color: var(--ink); }
+
+/* Lit tiles get a ring in the mortar gap; the others fade. Ring + fade, not colour, carry the meaning. */
+.mosaic .tile.is-lit { position: relative; z-index: 1; box-shadow: 0 0 0 3px var(--ink); }
+.mosaic .tile.is-dim { opacity: .8; }   /* 0.8 keeps dimmed text at readable contrast (Day 12 audit) */
+.mosaic .tile.is-dim:focus-within { opacity: 1; }   /* a tile you tab into is always readable */
+@media (prefers-reduced-motion: no-preference) {
+  .mosaic .tile { transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+}
+
+/* ---------- 15. 30-second view and its print layout ---------- */
+#quick-open[hidden] { display: none; }   /* a .btn rule that sets display must not win */
+
+/* ---- the dialog: full screen on phones --------------------------------------
+   Every property is set on purpose: your Day 9 case-study dialog may have a
+   plain `dialog { ... }` rule, and this one must not inherit it. */
+dialog.quick {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog.quick::backdrop { background: rgba(0, 0, 0, .6); }
+
+/* Top bar stays in view, so Close is always reachable (same idea as Day 9). */
+.quick__bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--page-pad);
+  background: var(--bg);
+  border-bottom: var(--border) solid var(--rule);
+}
+.quick__label {
+  margin-right: auto;
+  font: var(--fw-strong) var(--fs-body)/var(--lh-body) var(--font-body);
+}
+.quick__bar .btn { min-height: var(--target-min); padding: 0 var(--space-4); }
+
+.quick__body { padding: var(--space-5) var(--page-pad) var(--space-7); }
+
+/* ---- the sheet ---------------------------------------------------------- */
+.quick__sheet { max-width: 65ch; margin: 0 auto; }
+.quick__sheet p, .quick__sheet ol, .quick__sheet ul, .quick__sheet dl { margin: 0; padding: 0; }
+.quick__sheet li { list-style: none; }
+
+.quick__name {
+  margin: 0;
+  font: var(--fw-display) var(--fs-h1)/var(--lh-head) var(--font-display);
+  overflow-wrap: anywhere;
+}
+.quick__headline {
+  margin-top: var(--space-2);
+  font: var(--fw-strong) var(--fs-lead)/var(--lh-body) var(--font-body);
+}
+.quick__lead { margin-top: var(--space-2); color: var(--ink-muted); }
+
+.quick__section { margin-top: var(--space-5); }
+.quick__h {
+  margin: 0 0 var(--space-3);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--rule);
+  font: var(--fw-strong) var(--fs-caption)/var(--lh-small) var(--font-body);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.quick__project + .quick__project { margin-top: var(--space-4); }
+.quick__ptitle { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quick__pline { margin-top: var(--space-1); }
+.quick__stack { margin-top: var(--space-1); font-size: var(--fs-caption); line-height: var(--lh-small); color: var(--ink-muted); }
+.quick__plink { margin-top: var(--space-1); font-size: var(--fs-caption); line-height: var(--lh-small); overflow-wrap: anywhere; }
+
+.quick__skills dt { margin-top: var(--space-2); font-weight: var(--fw-strong); font-size: var(--fs-caption); line-height: var(--lh-small); }
+.quick__skills dd { margin: 0; }
+.quick__edu + .quick__edu { margin-top: var(--space-1); }
+.quick__contact li + li { margin-top: var(--space-1); }
+.quick__contact a { overflow-wrap: anywhere; }
+
+.quick__col { min-width: 0; }
+
+/* two columns from 640px: skills left, education and contact right */
+@media (min-width: 640px) {
+  .quick__sheet { max-width: none; }
+  .quick__cols { display: grid; grid-template-columns: 3fr 2fr; column-gap: var(--space-6); }
+  .quick__cols > .quick__col:only-child { grid-column: 1 / -1; }
+}
+
+/* centred sheet from 900px, same breakpoint as the case study */
+@media (min-width: 900px) {
+  dialog.quick {
+    inset: 0;
+    margin: auto;
+    width: min(760px, calc(100% - 2 * var(--space-6)));
+    height: fit-content;
+    max-height: calc(100% - 2 * var(--space-6));
+    border: var(--border) solid var(--rule);
+  }
+}
+
+/* ---- paper -------------------------------------------------------------------
+   The printed copy is a plain block (.quick-print). Always dark on white and
+   never a theme colour: browsers drop backgrounds when printing, so cream text
+   from the dark theme would come out invisible. */
+.quick-print { display: none; }
+
+@media print {
+  /* a button does nothing on paper, also when the normal page is printed */
+  #quick-open { display: none; }
+
+  /* only while the 30-second view is open: hide the whole page except the copy */
+  html.has-quick body > :not(.quick-print) { display: none !important; }
+  html.has-quick .quick-print { display: block; }
+
+  .quick-print,
+  .quick-print * {
+    color: #000 !important;
+    background: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .quick-print { font-size: 10.5pt; line-height: 1.35; }
+  .quick-print a { text-decoration: underline; }
+  .quick-print .quick__name { font-size: 24pt; }
+  .quick-print .quick__headline { font-size: 12.5pt; }
+  .quick-print .quick__h { border-bottom: 1pt solid #000; font-size: 8.5pt; }
+  .quick-print .quick__stack,
+  .quick-print .quick__plink,
+  .quick-print .quick__skills dt { font-size: 9pt; }
+  .quick-print .quick__cols { display: grid; grid-template-columns: 3fr 2fr; column-gap: 8mm; }
+  .quick-print .quick__section,
+  .quick-print .quick__project { break-inside: avoid; }
+}
+
+/* ---------- 16. Motion: only transform and opacity, and only if reduced motion is not requested ---------- */
+:root {
+  --tile-hover-scale: 1.01;   /* each side grows by (width x 0.005): must stay under the 4px mortar, so a tile up to ~800px wide is fine */
+  --btn-hover-scale: 1.03;
+  --btn-press-opacity: 0.8;
+  --reveal-shift: 8px;        /* same 8px as design.md's tile-in */
+  --panel-shift: 12px;
+}
+
+/* ---- Button press feedback (works for everyone, no movement) -------- */
+:is(.btn, button):not(.tile, :disabled, [aria-disabled="true"]):active {
+  opacity: var(--btn-press-opacity);
+}
+
+/* The Case study link inside a tile: same press dim, so a tap or click always has feedback
+   (touch screens have no hover). Instant, no movement. */
+.tile a:active {
+  opacity: var(--btn-press-opacity);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---- 1. Tile hover: the tile grows a hair into the mortar --------- */
+  @media (hover: hover) {
+    .tile:hover { transform: scale(var(--tile-hover-scale)); }
+  }
+  .tile:has(:focus-visible) { transform: scale(var(--tile-hover-scale)); } /* keyboard users get it too */
+
+  /* ---- 2. Buttons: grow on hover, settle back and dim on press ------- */
+  :is(.btn, button):not(.tile, :disabled, [aria-disabled="true"]) {
+    transition: transform var(--dur-fast) var(--ease-out),
+                opacity var(--dur-fast) var(--ease-out);
+  }
+  @media (hover: hover) {
+    :is(.btn, button):not(.tile, :disabled, [aria-disabled="true"]):hover {
+      transform: scale(var(--btn-hover-scale));
+    }
+  }
+  :is(.btn, button):not(.tile, :disabled, [aria-disabled="true"]):active {
+    transform: none;
+  }
+
+  /* ---- 3. Section reveal (the hidden state is set by initMotion() in JS,
+          so with JavaScript off nothing is ever hidden) ---------------- */
+  [data-reveal] {
+    transition: opacity var(--dur-slow) var(--ease-out),
+                transform var(--dur-slow) var(--ease-out);
+  }
+  [data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(var(--reveal-shift));
+  }
+
+  /* ---- 4. Panels (case study and 30-second view): fade and rise in --- */
+  @keyframes panel-in    { from { opacity: 0; transform: translateY(var(--panel-shift)); } }
+  @keyframes backdrop-in { from { opacity: 0; } }
+  dialog[open]            { animation: panel-in    var(--dur-base) var(--ease-out); }
+  dialog[open]::backdrop  { animation: backdrop-in var(--dur-base) var(--ease-out); }
+}
+
+/* Printing the page: never leave a section hidden or half-faded. */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- 17. Layout fixes for small, short and very narrow screens ---------- */
+p, li, h1, h2, h3, a { overflow-wrap: break-word; }
+.contact-list a, .tile__actions a, .skill-list a { overflow-wrap: anywhere; }
+
+/* narrow phones: name and theme button share one row, the links go underneath */
+@media (max-width: 479px) {
+  .site-header { padding-block: var(--space-2); }
+  .site-header__inner { column-gap: var(--space-3); row-gap: 0; }
+  .brand { flex: 1 1 0; min-width: 0; line-height: var(--lh-head); }
+  .site-nav { order: 3; }
+}
+@media (max-width: 339px) {
+  .wrap { --page-pad: var(--space-4); }
+  .brand { font-size: 0.9375rem; }
+  .theme-toggle { padding-inline: var(--space-2); }
+}
+
+/* phones held sideways: less vertical padding so content is not pushed off screen */
+@media (orientation: landscape) and (max-height: 500px) {
+  .site-header { padding-block: var(--space-2); }
+  .hero { padding-top: var(--space-3); }
+  .section { padding-block: var(--space-5); }
+  .case__bar { padding-block: var(--space-1); }
+  .case__inner { padding-block: var(--space-4) var(--space-6); }
+}

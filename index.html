@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> and description; do not keep two. -->
+  <title>Arindam Mahapatra | GenAI and ML engineer</title>
+  <meta name="description" content="I'm Arindam Mahapatra. I build RAG pipelines and LLM agents with guardrails and evaluation. Projects, experience and contact.">
+  <meta name="author" content="Arindam Mahapatra">
+  <link rel="canonical" href="https://buildbyarindam.github.io/">
+  
+  <!-- Link preview (LinkedIn, WhatsApp, Slack, X). The image address must be absolute. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arindam Mahapatra">
+  <meta property="og:url" content="https://buildbyarindam.github.io/">
+  <meta property="og:title" content="Arindam Mahapatra | GenAI and ML engineer">
+  <meta property="og:description" content="I build AI systems that know when to say no. Projects, experience and contact.">
+  <meta property="og:image" content="https://buildbyarindam.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I build AI systems that know when to say no. Arindam Mahapatra, beside a mosaic of five project names.">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  
+  <!-- Structured data: tells search engines this page is about one person. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://buildbyarindam.github.io/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Arindam Mahapatra",
+      "url": "https://buildbyarindam.github.io/",
+      "jobTitle": "Generative AI Intern",
+      "worksFor": { "@type": "Organization", "name": "SureTrust" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Cooch Behar Government Engineering College" },
+      "knowsAbout": ["Retrieval-augmented generation", "LLM agents", "LLM evaluation", "Red-teaming", "Machine learning"],
+      "sameAs": [
+        "https://github.com/BuildbyArindam",
+        "https://www.linkedin.com/in/arindam-mahapatra/"
+      ]
+    }
+  }
+  </script>
+
+  <!-- Sets the theme before first paint, so there is no flash. Uses the saved pick, otherwise the system setting. -->
+  <meta name="theme-color" content="#F3F0E9">
+  <script>
+  (function () {
+    document.documentElement.classList.add("js"); // lets the CSS know JavaScript is running
+    var theme = null;
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") theme = saved;   // anything else is ignored
+    } catch (e) {}                                                  // storage blocked: carry on
+    if (!theme) {
+      try { theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+      catch (e) { theme = "light"; }
+    }
+    document.documentElement.dataset.theme = theme;
+    var bar = document.querySelector('meta[name="theme-color"]');
+    if (bar) bar.content = theme === "dark" ? "#10151B" : "#F3F0E9"; // phone browser bar
+  })();
+  </script>
+  <!-- Font preload for the headline and body fonts. -->
+  <link rel="preload" href="assets/fonts/BricolageGrotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#projects">Skip to projects</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#top" data-qv="name">Arindam Mahapatra</a>
+      <!-- hidden until app.js runs: without JavaScript this button would do nothing -->
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" hidden>
+        <span class="theme-toggle__tick" aria-hidden="true">&#10003;</span>
+        Dark mode
+      </button>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. Hero. Plain HTML: nothing here is hidden or moved by CSS animation or JavaScript. -->
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <h1 id="hero-title" data-qv="headline">I build AI systems that know when to say no.</h1>
+      <p class="lead" data-qv="lead">Hi, I'm Arindam Mahapatra, a GenAI and ML engineer.</p>
+      <!-- Phones show the first line only (Day 4 decision). These lines show from 900px up. -->
+      <p class="intro-more">I build RAG pipelines and LLM agents with guardrails, evaluation and CI/CD.</p>
+      <p class="intro-more">My treasury agent executed 0 violations across 156 red-team attacks.</p>
+      <p class="intro-more">B.Tech in Computer Science and Engineering, 2026. I'm open to data science, ML and GenAI roles.</p>
+      <p class="hero__actions">
+        <a class="btn btn--primary" href="#projects">View projects</a>
+        <a class="btn btn--secondary" href="assets/Arindam-Mahapatra-Resume.pdf">Resume</a>
+        <button type="button" class="btn btn--secondary" id="quick-open" aria-haspopup="dialog" hidden>30-second view</button>
+      </p>
+    </section>
+
+    <!-- 2. Projects. The tiles are built by app.js from projects.js (Day 8).
+         Day 9: each tile's "Case study" link goes to #project-id and the case study opens in the dialog below. -->
+    <section class="section wrap" id="projects" aria-labelledby="projects-title" tabindex="-1">
+      <h2 id="projects-title">Projects</h2>
+
+      <ul class="mosaic" id="mosaic" aria-describedby="mosaic-hint"></ul>
+
+      <p class="mosaic-hint" id="mosaic-hint">Each tile is one project. Select Case study to read the problem, approach, architecture, result and what I would improve.</p>
+
+      <noscript>
+        <p class="noscript-note">The project tiles need JavaScript. The code for every project is on <a href="https://github.com/BuildbyArindam">GitHub</a>.</p>
+      </noscript>
+    </section>
+
+    <section class="section wrap" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience and education</h2>
+
+      <div class="experience-grid">
+        <div class="experience-col">
+          <article class="entry" id="suretrust" aria-labelledby="suretrust-title">
+            <h3 id="suretrust-title">Generative AI Intern, SureTrust</h3>
+            <p class="entry__meta"><time datetime="2026-01-01">1 January 2026</time> to present</p>
+            <ul>
+              <li>I designed a RAG pipeline (a vector database and an LLM, with dense embeddings and cosine-similarity retrieval). It cut the average time to answer an enterprise knowledge query by 40%, from 5 minutes to 3, compared with searching documents by hand on the same 30 queries. It also improved retrieval precision. <mark class="todo">[TODO: who did the timing, and was it the same person for both methods?]</mark></li>
+              <li>I built a Job Keyword Extractor with TF-IDF and spaCy. It matches a resume to a job description by cosine similarity and gives skill-gap and ATS scores for 11 roles.</li>
+              <li>I built a Geolocation Job Finder using the JSearch API, Nominatim, haversine filtering and an interactive Folium map. It ranks 30 live postings per search.</li>
+            </ul>
+          </article>
+
+          <article class="entry" id="infosys" aria-labelledby="infosys-title">
+            <h3 id="infosys-title">AI Intern (virtual), Infosys Springboard</h3>
+            <p class="entry__meta"><time datetime="2025">2025</time></p>
+            <ul>
+              <li>I built TransferIQ, a football transfer-value engine. I combined performance, injury, social-sentiment (VADER and TextBlob) and market data for 1,180 players into 80+ engineered features, with Isolation Forest anomaly checks. The data was generated, so the project says nothing about real transfer values.</li>
+              <li>I trained an LSTM and Optuna-tuned XGBoost and LightGBM models, then added SHAP explanations, a player-similarity engine, a Streamlit dashboard and a FastAPI endpoint.</li>
+            </ul>
+          </article>
+
+          <article class="entry" id="deloitte" aria-labelledby="deloitte-title">
+            <h3 id="deloitte-title">Job simulation: Deloitte Australia Data Analytics, Forage</h3>
+            <p class="entry__meta"><time datetime="2024">2024</time> <mark class="todo">[TODO: confirm the completion date and add the certificate link]</mark></p>
+            <ul>
+              <li>A virtual job simulation with a Tableau dashboard task and a forensic technology task.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="experience-col">
+          <article class="entry" id="education" data-qv="education" aria-labelledby="education-title">
+            <h3 id="education-title">Education</h3>
+            <p>Cooch Behar Government Engineering College, West Bengal, India</p>
+            <p class="entry__meta">B.Tech, Computer Science and Engineering, <time datetime="2022">2022</time> to <time datetime="2026">2026</time>. CGPA 8.4 out of 10.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Skills. Grouped by what each skill is used for. Every skill links to the thing that shows it:
+         a case study on this page (#tessera ...), an entry on this page (#suretrust ...), or the exact file on GitHub.
+         No bars and no percentages. Plain HTML, so it works without JavaScript.
+         Skills with no proof are NOT in a group. They are listed at the bottom with a highlighted TODO. -->
+    <section class="section wrap" id="skills" data-qv="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <p class="lead">Grouped by what I use them for. Each skill links to the project, entry or file that shows it.</p>
+
+      <div class="skill-groups">
+
+        <div class="skill-group">
+          <h3>Build LLM and RAG systems</h3>
+          <ul class="skill-list">
+            <li><span class="skill__name">RAG</span> <a class="skill__proof" href="#suretrust">SureTrust RAG pipeline</a></li>
+            <li><span class="skill__name">Vector databases</span> <a class="skill__proof" href="#suretrust">SureTrust RAG pipeline</a></li>
+            <li><span class="skill__name">LLM agents</span> <a class="skill__proof" href="#tessera">Tessera case study</a></li>
+            <li><span class="skill__name">Tool calling</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Tessera/blob/main/packages/agent/tessera_agent/tools.py">Tessera, agent tools (GitHub)</a></li>
+            <li><span class="skill__name">Prompt engineering</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Tessera/tree/main/packages/agent/tessera_agent/prompts">Tessera, planner prompts (GitHub)</a></li>
+            <li><span class="skill__name">Hugging Face Transformers</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Manovia/blob/main/backend/app/services/nlp/hf.py">Manovia, NLP service (GitHub)</a></li>
+            <li><span class="skill__name">Fine-tuning (LoRA/PEFT)</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Manovia/blob/main/ml/src/manovia_ml/training/emotion/model.py">Manovia, LoRA training code (GitHub)</a></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Test and attack AI systems</h3>
+          <ul class="skill-list">
+            <li><span class="skill__name">Red-teaming</span> <a class="skill__proof" href="#tessera">Tessera case study</a></li>
+            <li><span class="skill__name">LLM evaluation</span> <a class="skill__proof" href="#idea-validator">AI Startup Idea Validator case study</a></li>
+            <li><span class="skill__name">pytest</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Tessera/tree/main/tests">Tessera, test suite (GitHub)</a></li>
+            <li><span class="skill__name">Hypothesis</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Tessera/blob/main/tests/unit/test_policy_properties.py">Tessera, policy property tests (GitHub)</a></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Forecast and detect anomalies</h3>
+          <ul class="skill-list">
+            <li><span class="skill__name">Time-series forecasting</span> <a class="skill__proof" href="#tessera">Tessera case study</a></li>
+            <li><span class="skill__name">Conformal prediction</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Tessera/blob/main/README.md">Tessera README (GitHub)</a></li>
+            <li><span class="skill__name">LightGBM</span> <a class="skill__proof" href="#supply-chain">Supply Chain case study</a></li>
+            <li><span class="skill__name">PyTorch</span> <a class="skill__proof" href="#supply-chain">Supply Chain case study</a></li>
+            <li><span class="skill__name">scikit-learn</span> <a class="skill__proof" href="#supply-chain">Supply Chain case study</a></li>
+            <li><span class="skill__name">XGBoost</span> <a class="skill__proof" href="#infosys">Infosys internship entry</a></li>
+            <li><span class="skill__name">TensorFlow</span> <a class="skill__proof" href="#infosys">Infosys internship entry</a></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Analyse and present data</h3>
+          <ul class="skill-list">
+            <li><span class="skill__name">Pandas</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Tessera/blob/main/packages/evalkit/tessera_evalkit/eval_forecast.py">Tessera, forecast evaluation (GitHub)</a></li>
+            <li><span class="skill__name">EDA</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Supply_Chain_Anomaly_Detection_System/blob/main/notebooks/01_eda_supply_chain.ipynb">Supply Chain EDA notebook (GitHub)</a></li>
+            <li><span class="skill__name">Tableau</span> <a class="skill__proof" href="#deloitte">Deloitte job simulation</a></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Build the app and the API</h3>
+          <ul class="skill-list">
+            <li><span class="skill__name">FastAPI</span> <a class="skill__proof" href="#tessera">Tessera case study</a></li>
+            <li><span class="skill__name">REST APIs</span> <a class="skill__proof" href="#issue-tracker">Issue Tracker case study</a></li>
+            <li><span class="skill__name">PostgreSQL</span> <a class="skill__proof" href="#manovia">Manovia case study</a></li>
+            <li><span class="skill__name">React.js</span> <a class="skill__proof" href="#manovia">Manovia case study</a></li>
+            <li><span class="skill__name">Next.js</span> <a class="skill__proof" href="#tessera">Tessera case study</a></li>
+            <li><span class="skill__name">TypeScript</span> <a class="skill__proof" href="#manovia">Manovia case study</a></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Ship it and track it</h3>
+          <ul class="skill-list">
+            <li><span class="skill__name">Docker</span> <a class="skill__proof" href="#supply-chain">Supply Chain case study</a></li>
+            <li><span class="skill__name">GitHub Actions (CI/CD)</span> <a class="skill__proof" href="#idea-validator">AI Startup Idea Validator case study</a></li>
+            <li><span class="skill__name">MLflow</span> <a class="skill__proof" href="#manovia">Manovia case study</a></li>
+            <li><span class="skill__name">DVC</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Manovia/blob/main/ml/dvc.yaml">Manovia, DVC pipeline (GitHub)</a></li>
+            <li><span class="skill__name">Git</span> <a class="skill__proof" href="https://github.com/BuildbyArindam">My GitHub profile</a></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Solve problems in code</h3>
+          <ul class="skill-list">
+            <li><span class="skill__name">Python</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Daily-Coding-Log">Daily Coding Log (GitHub)</a></li>
+            <li><span class="skill__name">C++</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Daily-Coding-Log">Daily Coding Log (GitHub)</a></li>
+            <li><span class="skill__name">Java</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Daily-Coding-Log">Daily Coding Log (GitHub)</a></li>
+            <li><span class="skill__name">SQL</span> <a class="skill__proof" href="https://github.com/BuildbyArindam/Daily-Coding-Log">Daily Coding Log (GitHub)</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <p class="skills-extra">Also on my resume, but no project on this site shows them yet: LangChain, Flask, A/B testing, Power BI and Oracle Cloud (OCI). <mark class="todo">[TODO: link a project for each, or delete the ones you cannot show]</mark></p>
+
+      <h3>Certifications and achievements</h3>
+      <ul class="plain-list">
+        <li>Google: Introduction to Generative AI</li>
+        <li>Oracle: Agentic AI Foundations Associate</li>
+        <li>IIT Guwahati: Time Series Analysis</li>
+        <li>Harvard: CS50 Python</li>
+        <li>freeCodeCamp: Machine Learning with Python</li>
+        <li>HackerRank: 5 stars in Python and C++</li>
+        <li>LeetCode and GeeksforGeeks: data structures, dynamic programming and graphs</li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="prose">
+        <p>I'm Arindam Mahapatra. I studied Computer Science and Engineering at Cooch Behar Government Engineering College in West Bengal (B.Tech, 2022 to 2026, CGPA 8.4 out of 10). Since 1 January 2026 I have been a Generative AI intern at SureTrust, where I build a RAG pipeline for enterprise knowledge queries.</p>
+        <p>I test my systems by attacking them and by checking them against baselines and holdout sets. Each project page shows its limits next to its best number. For example, Manovia's precision is 0.543 and the Supply Chain model's recall is 0.492.</p>
+        <p>I built the projects on this site on my own, except TransferIQ, which was part of my Infosys Springboard virtual internship.</p>
+        <p>I am preparing for the GRE and plan to apply for an MS in Computer Science abroad. <mark class="todo">[TODO: keep this line? Confirm the wording and whether to say when.]</mark></p>
+      </div>
+    </section>
+
+    <!-- 6. Contact. Email, LinkedIn and GitHub links. No form (static site) and no phone number.
+         The Copy email button is hidden until app.js runs (without JavaScript it would do nothing). -->
+    <section class="section wrap" id="contact" data-qv="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="lead">I'm open to data science, ML and GenAI roles. Email me, or find me on LinkedIn and GitHub.</p>
+      <ul class="contact-list">
+        <li>
+          <span class="contact-list__label">Email</span>
+          <a href="mailto:mahapatraarindam4@gmail.com">mahapatraarindam4@gmail.com</a>
+          <button type="button" class="btn btn--secondary copy-btn" id="copy-email" hidden>Copy email</button>
+        </li>
+        <li><span class="contact-list__label">LinkedIn</span> <a href="https://www.linkedin.com/in/arindam-mahapatra/">linkedin.com/in/arindam-mahapatra</a></li>
+        <li><span class="contact-list__label">GitHub</span> <a href="https://github.com/BuildbyArindam">github.com/BuildbyArindam</a></li>
+      </ul>
+      <!-- Read aloud by screen readers when the button is pressed. Also visible, so everyone sees the result. -->
+      <p class="copy-status" id="copy-status" role="status"></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Arindam Mahapatra. Built with plain HTML, CSS and JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Day 9: the case-study page. app.js fills it and opens it when the address is #project-id.
+       Its title is the heading app.js puts inside it (id "case-title"). -->
+  <dialog class="case" id="case" aria-labelledby="case-title"></dialog>
+
+  <!-- projects.js first (the data), then app.js (uses it). Both are at the end of <body>, so the page text is already there. -->
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

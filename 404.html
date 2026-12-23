@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Arindam Mahapatra</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F3F0E9">
+
+  <!-- Theme before first paint: a saved "light" or "dark" wins, otherwise the system setting. -->
+  <script>
+    (function () {
+      var theme = 'light', saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved === 'light' || saved === 'dark') theme = saved;
+      else { try { if (matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark'; } catch (e) {} }
+      document.documentElement.setAttribute('data-theme', theme);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', theme === 'dark' ? '#10151B' : '#F3F0E9');
+    })();
+  </script>
+
+  <!-- Root-absolute on purpose: GitHub Pages serves this file for ANY missing address,
+       including /a/b/c, where a relative "styles.css" would point to the wrong place. -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+
+  <style>
+    /* 404 only. Uses the design.md tokens from styles.css. */
+    .nf-header { padding: var(--space-4) var(--page-pad); }
+    .nf-home {
+      display: inline-flex; align-items: center; min-height: var(--target-min);
+      font-family: var(--font-display); font-weight: var(--fw-display);
+    }
+    .nf-main {
+      max-width: var(--content-max); margin: 0 auto;
+      padding: var(--space-6) var(--page-pad) var(--space-8);
+    }
+
+    /* A small mosaic with one tile missing. Decorative (aria-hidden): the heading says it in words. */
+    .nf-mosaic {
+      display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+      gap: var(--space-1); padding: var(--space-1);
+      width: min(100%, 240px); aspect-ratio: 1;
+      background: var(--mortar); border-radius: var(--radius);
+      margin: 0 0 var(--space-6);
+    }
+    .nf-t { border-radius: var(--radius); animation: nf-in var(--dur-slow) var(--ease-out) backwards;
+            animation-delay: calc(var(--i) * var(--stagger)); }
+    .nf-t1 { grid-column: 1 / span 2; grid-row: 1;          background: var(--tile-deep-bg); --i: 0; }
+    .nf-t2 { grid-column: 3;          grid-row: 1 / span 2; background: var(--tile-mid-bg);  --i: 1; }
+    .nf-t3 { grid-column: 1;          grid-row: 2 / span 2; background: var(--tile-pale-bg); --i: 2; }
+    .nf-t4 { grid-column: 2 / span 2; grid-row: 3;          background: var(--tile-deep-bg); --i: 3; }
+    .nf-hole {
+      grid-column: 2; grid-row: 2;
+      border: var(--border) dashed var(--ink-muted); border-radius: var(--radius);
+      animation: nf-fade var(--dur-slow) var(--ease-out) backwards;
+      animation-delay: calc(5 * var(--stagger));
+    }
+    @keyframes nf-in   { from { opacity: 0; transform: translateY(8px); } }
+    @keyframes nf-fade { from { opacity: 0; } }
+
+    .nf-code { margin: 0 0 var(--space-2); font-size: var(--fs-caption); line-height: var(--lh-small); color: var(--ink-muted); }
+    .nf-main h1 { margin: 0 0 var(--space-3); }
+    .nf-text { margin: 0 0 var(--space-5); max-width: 65ch; font-size: var(--fs-lead); line-height: var(--lh-body); }
+    .nf-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
+    .nf-actions .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nf-t, .nf-hole { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nf-header">
+    <a class="nf-home" href="/">Arindam Mahapatra</a>
+  </header>
+
+  <main id="main" class="nf-main">
+    <div class="nf-mosaic" aria-hidden="true">
+      <span class="nf-t nf-t1"></span>
+      <span class="nf-t nf-t2"></span>
+      <span class="nf-t nf-t3"></span>
+      <span class="nf-t nf-t4"></span>
+      <span class="nf-hole"></span>
+    </div>
+
+    <p class="nf-code">Error 404</p>
+    <h1>This tile is missing.</h1>
+    <p class="nf-text">There is no page at this address. The link may be old or have a typo. The rest of the mosaic is still here.</p>
+    <p class="nf-actions">
+      <a class="btn btn--primary" href="/">Back to home</a>
+      <a class="btn btn--secondary" href="/#projects">View projects</a>
+    </p>
+  </main>
+</body>
+</html>
